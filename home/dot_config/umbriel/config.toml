@@ -1,7 +1,7 @@
 # Umbriel starting configuration
 #
 # Copy this file to ~/.config/umbriel/config.toml. Most changes apply when the
-# file is saved. Check edits with `umbriel validate`.
+# file is saved. Check edits with `umbriel config validate`.
 #
 # Complete reference: https://docs.noctalia.dev/umbriel/
 #
@@ -16,7 +16,7 @@
 files = []
 
 [include.optional]
-files = []
+files = ["noctalia.toml"]
 
 # ==============================================================================
 # General
@@ -33,10 +33,6 @@ xwayland = true
 # Outputs are machine-specific. Run `umbriel outputs` to find names and modes.
 # https://docs.noctalia.dev/umbriel/outputs/
 #
-
-[output.eDP-2]
-scale = 1.5
-
 # [output.DP-1]
 # mode = "2560x1440@144"
 # position = [0, 0]
@@ -45,17 +41,17 @@ scale = 1.5
 # hdr = "auto"
 
 # LG
-# [output.DP-3]
-# mode = "2560x1440@165"
-# position = [0, 560]
-# tearing = true
-#
+[output.DP-3]
+mode = "2560x1440@165"
+position = [0, 560]
+tearing = true
+
 # Gigabyte
-# [output.DP-4]
-# mode = "2560x1440@165"
-# transform = "270"
-# position = [2560, 0]
-# workspace_axis = "horizontal"
+[output.DP-4]
+mode = "2560x1440@165"
+transform = "270"
+position=[2560, 0]
+workspace_axis = "horizontal"
 
 # ==============================================================================
 # Appearance
@@ -68,15 +64,9 @@ corner_radius = 12
 [appearance.blur]
 radius = 3
 
-# Color shown while inserting a window into the layout.
-[colors]
-insert_hint = "#B4BEFEFF"
-
-[colors.border]
-focused = "#B4BEFEFF"
-
-[colors.overview]
-badge = "#B4BEFE"
+# Choose the background color shown if the lock screen takes too long to appear.
+# [colors]
+# backdrop = "#000000FF"
 
 # ==============================================================================
 # Input
@@ -105,28 +95,28 @@ theme = "catppuccin-mocha-light-cursors"
 [keybinds]
 
 # Applications and session
-"Mod+Return" = "spawn:kitty"
-"Mod+Space" = "spawn:vicinae toggle"
+"Mod+Return" = "spawn kitty"
+"Mod+Space" = "spawn vicinae toggle"
 
-"Mod+Semicolon" = "spawn: vicinae vicinae://launch/core/search-emojis"
-"Mod+S" = "spawn:noctalia msg panel-toggle control-center"
+"Mod+Semicolon" = "spawn vicinae vicinae://launch/core/search-emojis"
+"Mod+S" = "spawn noctalia msg panel-toggle control-center"
 "Mod+Q" = "window-close"
-"Mod+Alt+L" = "spawn:noctalia msg session lock"
+"Mod+Alt+L" = "spawn noctalia msg session lock"
 "Mod+Escape" = "session-quit"
 "Mod+Shift+Escape" = { action = "shortcuts-inhibit-toggle", allow_when_inhibited = true, repeat = false }
 
 # Media and Brightness
-"XF86AudioRaiseVolume" = "spawn:noctalia msg volume-up"
-"XF86AudioLowerVolume" = "spawn:noctalia msg volume-down"
-"XF86AudioMute" = { action = "spawn:noctalia msg volume-mute", repeat = false }
-"XF86AudioPlay" = "spawn:noctalia msg media toggle"
-"XF86AudioNext" = "spawn:noctalia msg media next"
-"XF86AudioPrev" = "spawn:noctalia msg media previous"
-"XF86MonBrightnessUp" = "spawn:noctalia msg brightness-up"
-"XF86MonBrightnessDown" = "spawn:noctalia msg brightness-down"
+"XF86AudioRaiseVolume" = "spawn noctalia msg volume-up"
+"XF86AudioLowerVolume" = "spawn noctalia msg volume-down"
+"XF86AudioMute" = { action = "spawn noctalia msg volume-mute", repeat = false }
+"XF86AudioPlay" = "spawn noctalia msg media toggle"
+"XF86AudioNext" = "spawn noctalia msg media next"
+"XF86AudioPrev" = "spawn noctalia msg media previous"
+"XF86MonBrightnessUp" = "spawn noctalia msg brightness-up"
+"XF86MonBrightnessDown" = "spawn noctalia msg brightness-down"
 
 # Microphone mute toggle
-"Alt+M" = { action = "spawn:noctalia msg mic-mute", repeat = false }
+# "Alt+M" = { action = "spawn noctalia msg mic-mute", repeat = false }
 
 # Focus
 
@@ -168,8 +158,6 @@ theme = "catppuccin-mocha-light-cursors"
 "Mod+Ctrl+F" = "window-toggle-fullscreen"
 "Mod+R" = "window-cycle-primary-extent"
 "Mod+Shift+R" = "window-cycle-primary-extent-back"
-"Mod+Minus" = "window-modify-primary-extent:-0.1"
-"Mod+Equal" = "window-modify-primary-extent:0.1"
 "Mod+Comma" = "window-consume-left"
 "Mod+Period" = "window-consume-right"
 "Mod+WheelUp" = "window-focus-left"
@@ -177,24 +165,24 @@ theme = "catppuccin-mocha-light-cursors"
 "Mod+O" = { action = "overview-toggle", repeat = false }
 
 # Workspaces
-"Mod+1" = "workspace-switch:1"
-"Mod+2" = "workspace-switch:2"
-"Mod+3" = "workspace-switch:3"
-"Mod+4" = "workspace-switch:4"
-"Mod+5" = "workspace-switch:5"
-"Mod+6" = "workspace-switch:6"
-"Mod+7" = "workspace-switch:7"
-"Mod+8" = "workspace-switch:8"
-"Mod+9" = "workspace-switch:9"
-"Mod+Shift+1" = "window-move-to-workspace:1"
-"Mod+Shift+2" = "window-move-to-workspace:2"
-"Mod+Shift+3" = "window-move-to-workspace:3"
-"Mod+Shift+4" = "window-move-to-workspace:4"
-"Mod+Shift+5" = "window-move-to-workspace:5"
-"Mod+Shift+6" = "window-move-to-workspace:6"
-"Mod+Shift+7" = "window-move-to-workspace:7"
-"Mod+Shift+8" = "window-move-to-workspace:8"
-"Mod+Shift+9" = "window-move-to-workspace:9"
+"Mod+1" = "workspace-switch 1"
+"Mod+2" = "workspace-switch 2"
+"Mod+3" = "workspace-switch 3"
+"Mod+4" = "workspace-switch 4"
+"Mod+5" = "workspace-switch 5"
+"Mod+6" = "workspace-switch 6"
+"Mod+7" = "workspace-switch 7"
+"Mod+8" = "workspace-switch 8"
+"Mod+9" = "workspace-switch 9"
+"Mod+Shift+1" = "window-move-to-workspace 1"
+"Mod+Shift+2" = "window-move-to-workspace 2"
+"Mod+Shift+3" = "window-move-to-workspace 3"
+"Mod+Shift+4" = "window-move-to-workspace 4"
+"Mod+Shift+5" = "window-move-to-workspace 5"
+"Mod+Shift+6" = "window-move-to-workspace 6"
+"Mod+Shift+7" = "window-move-to-workspace 7"
+"Mod+Shift+8" = "window-move-to-workspace 8"
+"Mod+Shift+9" = "window-move-to-workspace 9"
 
 # Scratchpad
 "Mod+Shift+Space" = "window-move-to-scratchpad"
@@ -202,11 +190,13 @@ theme = "catppuccin-mocha-light-cursors"
 "Mod+Ctrl+Space" = "window-restore-from-scratchpad"
 "Mod+Tab" = "scratchpad-focus-next"
 
-# "Ctrl+Shift+1" = "spawn:noctalia msg screenshot-region"
-# "Ctrl+Shift+2" = "spawn:noctalia msg screenshot-fullscreen"
+# "Ctrl+Shift+1" = "spawn noctalia msg screenshot-region"
+# "Ctrl+Shift+2" = "spawn noctalia msg screenshot-fullscreen"
 
-"Print" = "spawn:noctalia msg screenshot-region"
-"Mod+Print" = "spawn:noctalia msg screenshot-fullscreen"
+"Print" = "spawn noctalia msg screenshot-region"
+"Mod+Print" = "spawn noctalia msg screenshot-fullscreen"
+
+"Alt+Tab" = "spawn noctalia msg window-switcher hold"
 
 # ==============================================================================
 # Layout
@@ -224,25 +214,25 @@ default_extent_fraction = 0.5
 left = 32
 right = 32
 
+# Workspaces
 [workspaces]
 empty_above = true
 
-# Workspaces
-[[workspace]]
-name = "DEV"
-output = "DP-3"
-
-[[workspace]]
-name = "GAMES"
-output = "DP-3"
-
-[[workspace]]
-name = "CHAT"
-output = "DP-4"
-
-[[workspace]]
-name = "OBS"
-output = "DP-4"
+# [[workspace]]
+# name = "DEV"
+# output = "DP-3"
+#
+# [[workspace]]
+# name = "GAMES"
+# output = "DP-3"
+#
+# [[workspace]]
+# name = "CHAT"
+# output = "DP-4"
+#
+# [[workspace]]
+# name = "OBS"
+# output = "DP-4"
 
 # ==============================================================================
 # Window rules
@@ -280,6 +270,10 @@ default_pinned = true
 [[window_rule]]
 match.app_id = "^steam_app_[0-9]+$"
 default_workspace = "GAMES"
+
+[[window_rule]]
+match.app_id = "^jagex-launcher$"
+default_floating = false
 
 # ==============================================================================
 # Layer rules
