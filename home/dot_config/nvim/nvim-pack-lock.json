@@ -4,10 +4,6 @@
       "rev": "cb938c25edaac38d362555f19244a9cb85d561e8",
       "src": "https://github.com/aznhe21/actions-preview.nvim"
     },
-    "blink.cmp": {
-      "rev": "7c80e36023c5499a97e097cb5f229e9b635725a0",
-      "src": "https://github.com/saghen/blink.cmp"
-    },
     "chezmoi.nvim": {
       "rev": "ad26a6c4f5be0c348612518fcb1b7116649e026f",
       "src": "https://github.com/xvzc/chezmoi.nvim"
@@ -23,6 +19,14 @@
     "cord.nvim": {
       "rev": "6a0c0387abd4a4d1e65d6e83a274452a91f9ccd2",
       "src": "https://github.com/vyfor/cord.nvim"
+    },
+    "diffview-plus.nvim": {
+      "rev": "b9f10d68116bd3f8d54197a067e11cebfb41b268",
+      "src": "https://github.com/dlyongemallo/diffview-plus.nvim"
+    },
+    "fff.nvim": {
+      "rev": "9033efb60f3fa5a39009244c6e9ba4e86e010005",
+      "src": "https://github.com/dmtrKovalenko/fff.nvim"
     },
     "friendly-snippets": {
       "rev": "6cd7280adead7f586db6fccbd15d2cac7e2188b9",
@@ -40,9 +44,13 @@
       "rev": "47f91c416daef12db467145e16bed5bbfe00add8",
       "src": "https://github.com/nvim-lualine/lualine.nvim"
     },
-    "mason.nvim": {
-      "rev": "44d1e90e1f66e077268191e3ee9d2ac97cc18e65",
-      "src": "https://github.com/mason-org/mason.nvim"
+    "mini-pick-preview.nvim": {
+      "rev": "c5014f259af18ce6e002250326b727905e397c74",
+      "src": "https://github.com/sh1Nome/mini-pick-preview.nvim"
+    },
+    "mini.completion": {
+      "rev": "0aeee1231b90d70563e24facc238ab4359b8d5fc",
+      "src": "https://github.com/nvim-mini/mini.completion"
     },
     "mini.nvim": {
       "rev": "9d359222b3643f1fccbd8f3180445842e1cae00b",
@@ -76,10 +84,6 @@
     "render-markdown.nvim": {
       "rev": "e3c18ddd27a853f85a6f513a864cf4f2982b9f26",
       "src": "https://github.com/MeanderingProgrammer/render-markdown.nvim"
-    },
-    "snacks.nvim": {
-      "rev": "fe7cfe9800a182274d0f868a74b7263b8c0c020b",
-      "src": "https://github.com/folke/snacks.nvim"
     },
     "todo-comments.nvim": {
       "rev": "31e3c38ce9b29781e4422fc0322eb0a21f4e8668",

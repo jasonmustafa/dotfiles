@@ -2,6 +2,14 @@
 local servers = {
 	bashls = {},
 	vtsls = {},
+	tinymist = {
+		settings = {
+			formatterMode = "typstyle",
+			-- Export even unsaved edits; Zathura automatically reloads the PDF.
+			exportPdf = "onType",
+			semanticTokens = "disable",
+		},
+	},
 	lua_ls = {
 		-- For Neovim config files
 		on_init = function(client)
@@ -36,6 +44,60 @@ for name, server in pairs(servers) do
 	vim.lsp.config(name, server)
 	vim.lsp.enable(name)
 end
+
+-- Tinymist writes the PDF next to the .typ source file.
+vim.api.nvim_create_user_command("OpenPdf", function()
+	local filepath = vim.api.nvim_buf_get_name(0)
+	if not filepath:match("%.typ$") then
+		vim.notify("OpenPdf requires a Typst (.typ) buffer", vim.log.levels.WARN)
+		return
+	end
+	if vim.fn.executable("zathura") ~= 1 then
+		vim.notify("zathura is not installed", vim.log.levels.ERROR)
+		return
+	end
+	local pdf_path = filepath:gsub("%.typ$", ".pdf")
+	local function open_pdf()
+		if vim.fn.filereadable(pdf_path) ~= 1 then
+			vim.notify("PDF not generated; check Tinymist diagnostics", vim.log.levels.WARN)
+			return
+		end
+		-- Argument list keeps paths with spaces safe; leave the viewer open on exit.
+		if vim.fn.jobstart({ "zathura", pdf_path }, { detach = true }) <= 0 then
+			vim.notify("Failed to start Zathura", vim.log.levels.ERROR)
+		end
+	end
+	if vim.fn.filereadable(pdf_path) == 1 then
+		open_pdf()
+		return
+	end
+	local bufnr = vim.api.nvim_get_current_buf()
+	local client = vim.lsp.get_clients({ name = "tinymist", bufnr = bufnr })[1]
+	if not client then
+		vim.notify("Tinymist is not attached yet; try again after it starts", vim.log.levels.WARN)
+		return
+	end
+	-- onType exports after edits, so explicitly export a newly opened file once.
+	client:exec_cmd({
+		title = "Export PDF",
+		command = "tinymist.exportPdf",
+		arguments = { filepath },
+	}, { bufnr = bufnr }, function(err)
+		if err then
+			vim.notify(err.message, vim.log.levels.ERROR)
+			return
+		end
+		open_pdf()
+	end)
+end, { desc = "Open the current Typst PDF in Zathura" })
+
+vim.api.nvim_create_autocmd("FileType", {
+	pattern = "typst",
+	group = vim.api.nvim_create_augroup("typst-preview", { clear = true }),
+	callback = function(event)
+		vim.keymap.set("n", "<leader>tv", "<cmd>OpenPdf<CR>", { buffer = event.buf, desc = "Typst: View PDF" })
+	end,
+})
 
 vim.api.nvim_create_autocmd("LspAttach", {
 	group = vim.api.nvim_create_augroup("lsp-attach", { clear = true }),

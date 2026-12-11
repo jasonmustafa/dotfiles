@@ -49,5 +49,5 @@ vim.diagnostic.config({
 	float = { border = "rounded", source = "if_many" },
 	underline = { severity = vim.diagnostic.severity.WARN },
 	virtual_text = true, -- Text shows up at the end of the line
-	jump = { float = true },
+	-- jump = { float = true },
 })
