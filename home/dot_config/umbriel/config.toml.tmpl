@@ -1,3 +1,5 @@
+{{/* Kourend uses the laptop profile. Lumbridge and other hosts use the desktop profile. */ -}}
+{{- $laptop := eq .chezmoi.hostname "kourend" -}}
 # Umbriel starting configuration
 #
 # Copy this file to ~/.config/umbriel/config.toml. Most changes apply when the
@@ -33,6 +35,11 @@ xwayland = true
 # Outputs are machine-specific. Run `umbriel outputs` to find names and modes.
 # https://docs.noctalia.dev/umbriel/outputs/
 #
+{{ if $laptop }}
+[output.eDP-2]
+scale = 1.75
+
+{{ end -}}
 # [output.DP-1]
 # mode = "2560x1440@144"
 # position = [0, 0]
@@ -40,6 +47,20 @@ xwayland = true
 # vrr = "fullscreen"
 # hdr = "auto"
 
+{{ if $laptop -}}
+# # LG
+# [output.DP-3]
+# mode = "2560x1440@165"
+# position = [0, 560]
+# tearing = true
+#
+# # Gigabyte
+# [output.DP-4]
+# mode = "2560x1440@165"
+# transform = "270"
+# position=[2560, 0]
+# workspace_axis = "horizontal"
+{{ else -}}
 # LG
 [output.DP-3]
 mode = "2560x1440@165"
@@ -52,7 +73,7 @@ mode = "2560x1440@165"
 transform = "270"
 position=[2560, 0]
 workspace_axis = "horizontal"
-
+{{ end }}
 # ==============================================================================
 # Appearance
 [appearance]
@@ -64,10 +85,12 @@ corner_radius = 12
 [appearance.blur]
 radius = 3
 
+{{ if not $laptop -}}
 # Choose the background color shown if the lock screen takes too long to appear.
 # [colors]
 # backdrop = "#000000FF"
 
+{{ end -}}
 # ==============================================================================
 # Input
 # Enable NumLock when a physical keyboard connects.
@@ -76,7 +99,9 @@ radius = 3
 numlock_toggle = true
 repeat_rate = 35
 repeat_delay = 200
-
+{{ if $laptop -}}
+options = "ctrl:nocaps"
+{{ end }}
 [input.mouse]
 accel_profile = "flat"
 
@@ -85,7 +110,9 @@ natural_scroll = true
 
 [input.cursor]
 theme = "catppuccin-mocha-light-cursors"
-
+{{ if $laptop -}}
+size = 24
+{{ end }}
 # ==============================================================================
 # Keybinds
 # Defining this table replaces the built-in bind set, so every active bind that
@@ -116,7 +143,7 @@ theme = "catppuccin-mocha-light-cursors"
 "XF86MonBrightnessDown" = "spawn noctalia msg brightness-down"
 
 # Microphone mute toggle
-# "Alt+M" = { action = "spawn noctalia msg mic-mute", repeat = false }
+{{ if not $laptop }}# {{ end }}"Alt+M" = { action = "spawn noctalia msg mic-mute", repeat = false }
 
 # Focus
 
@@ -158,6 +185,10 @@ theme = "catppuccin-mocha-light-cursors"
 "Mod+Ctrl+F" = "window-toggle-fullscreen"
 "Mod+R" = "window-cycle-primary-extent"
 "Mod+Shift+R" = "window-cycle-primary-extent-back"
+{{ if $laptop -}}
+"Mod+Minus" = "window-modify-primary-extent -0.1"
+"Mod+Equal" = "window-modify-primary-extent 0.1"
+{{ end -}}
 "Mod+Comma" = "window-consume-left"
 "Mod+Period" = "window-consume-right"
 "Mod+WheelUp" = "window-focus-left"
@@ -185,19 +216,21 @@ theme = "catppuccin-mocha-light-cursors"
 "Mod+Shift+9" = "window-move-to-workspace 9"
 
 # Scratchpad
-"Mod+Shift+Space" = "window-move-to-scratchpad"
+{{ if $laptop }}# {{ end }}"Mod+Shift+Space" = "window-move-to-scratchpad"
 # "Mod+Space" = "scratchpad-toggle"
-"Mod+Ctrl+Space" = "window-restore-from-scratchpad"
-"Mod+Tab" = "scratchpad-focus-next"
+{{ if $laptop }}# {{ end }}"Mod+Ctrl+Space" = "window-restore-from-scratchpad"
+{{ if $laptop }}# {{ end }}"Mod+Tab" = "scratchpad-focus-next"
 
-# "Ctrl+Shift+1" = "spawn noctalia msg screenshot-region"
-# "Ctrl+Shift+2" = "spawn noctalia msg screenshot-fullscreen"
+{{ if not $laptop }}# {{ end }}"Ctrl+Shift+1" = "spawn noctalia msg screenshot-region"
+{{ if not $laptop }}# {{ end }}"Ctrl+Shift+2" = "spawn noctalia msg screenshot-fullscreen"
 
 "Print" = "spawn noctalia msg screenshot-region"
 "Mod+Print" = "spawn noctalia msg screenshot-fullscreen"
 
+{{ if not $laptop -}}
 "Alt+Tab" = "spawn noctalia msg window-switcher hold"
 
+{{ end -}}
 # ==============================================================================
 # Layout
 # New scrolling-layout windows start at half the output width. Without this
@@ -214,10 +247,30 @@ default_extent_fraction = 0.5
 left = 32
 right = 32
 
+{{ if not $laptop -}}
 # Workspaces
+{{ end -}}
 [workspaces]
 empty_above = true
 
+{{ if $laptop -}}
+# Workspaces
+[[workspace]]
+name = "DEV"
+home_output = "DP-3"
+
+[[workspace]]
+name = "GAMES"
+home_output = "DP-3"
+
+[[workspace]]
+name = "CHAT"
+home_output = "DP-4"
+
+[[workspace]]
+name = "OBS"
+home_output = "DP-4"
+{{ else -}}
 # [[workspace]]
 # name = "DEV"
 # output = "DP-3"
@@ -233,7 +286,7 @@ empty_above = true
 # [[workspace]]
 # name = "OBS"
 # output = "DP-4"
-
+{{ end }}
 # ==============================================================================
 # Window rules
 # Rules combine in order, with later values overriding earlier ones.
@@ -271,10 +324,12 @@ default_pinned = true
 match.app_id = "^steam_app_[0-9]+$"
 default_workspace = "GAMES"
 
+{{ if not $laptop -}}
 [[window_rule]]
 match.app_id = "^jagex-launcher$"
 default_floating = false
 
+{{ end -}}
 # ==============================================================================
 # Layer rules
 # https://docs.noctalia.dev/umbriel/layer-rules/

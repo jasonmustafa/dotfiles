@@ -1,3 +1,4 @@
+{{- $laptop := eq .chezmoi.hostname "kourend" -}}
 [colors]
 background = "#313244FF"
 text_primary = "#cdd6f4FF"
@@ -35,15 +36,20 @@ background_unfocused = "#1e1e2eFF"
 text = "#cdd6f4FF"
 text_unfocused = "#a6adc8FF"
 close = "#f38ba8FF"
+{{ if not $laptop -}}
 close_glyph = "#1e1e2eFF"
 close_glyph_hover = "#1e1e2eFF"
+{{ end -}}
 maximize = "#b4befeFF"
+{{ if not $laptop -}}
 maximize_glyph = "#1e1e2eFF"
 maximize_glyph_hover = "#1e1e2eFF"
+{{ end -}}
 minimize = "#f5c2e7FF"
+{{ if not $laptop -}}
 minimize_glyph = "#1e1e2eFF"
 minimize_glyph_hover = "#1e1e2eFF"
-
+{{ end }}
 [[window_rule]]
 match.is_scratchpad = true
 border_color_focused = "#cba6f7FF"
