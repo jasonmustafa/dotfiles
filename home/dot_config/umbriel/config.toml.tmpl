@@ -320,6 +320,19 @@ default_position = { x = 0, y = 0, anchor = "bottom_right" }
 default_focused = false
 default_pinned = true
 
+# Open the Steam client and Friends List in separate tiled columns.
+[[window_rule]]
+match.app_id = "^steam$"
+match.title = "^Steam$"
+default_floating = false
+default_scrolling_extent = 0.6666666666666666
+
+[[window_rule]]
+match.app_id = "^steam$"
+match.title = "^Friends List$"
+default_floating = false
+default_scrolling_extent = 0.3333333333333333
+
 [[window_rule]]
 match.app_id = "^steam_app_[0-9]+$"
 default_workspace = "GAMES"
